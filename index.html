@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Póster Bugatti W16 - Versión Final Integrada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #050a14;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --accent-cyan: #00f3ff;
+            --accent-blue: #3b82f6;
+            --accent-orange: #ff9f1c;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        /* --- AJUSTES DE IMPRESIÓN BLINDADOS --- */
+        @media print {
+            @page {
+                size: 841mm 1189mm; /* Forzar tamaño A0 real */
+                margin: 0;
+            }
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                background-color: #000 !important;
+                margin: 0;
+                padding: 0;
+                width: 1200px !important; /* Forzar ancho */
+                height: 1697px !important;
+            }
+            .poster-container {
+                width: 1200px !important;
+                height: 1697px !important;
+                border: none;
+                box-shadow: none;
+                margin: 0;
+                padding: 40px 50px !important;
+                display: grid !important;
+                grid-template-rows: auto 1fr auto !important;
+                page-break-inside: avoid;
+            }
+            .main-grid {
+                display: grid !important;
+                grid-template-columns: 1fr 1.3fr 1fr !important; /* Forzar columnas */
+                gap: 25px !important;
+            }
+            .module, .image-frame, img, svg {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #000;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            color: var(--text-main);
+        }
+
+        .poster-container {
+            width: 1200px; 
+            height: 1697px; 
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, #1a2332 0%, #050a14 100%);
+            border: 2px solid var(--border-color);
+            padding: 40px 50px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* FONDO TÉCNICO */
+        .tech-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* HEADER */
+        header {
+            z-index: 1;
+            border-bottom: 5px solid var(--accent-blue);
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-titles h1 {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 82px;
+            line-height: 0.9;
+            text-transform: uppercase;
+            background: -webkit-linear-gradient(0deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header-titles h2 {
+            font-size: 30px;
+            color: var(--accent-blue);
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .header-meta {
+            text-align: right;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--text-muted);
+            font-size: 15px;
+            white-space: nowrap; 
+        }
+        
+        .student-list {
+            color: #fff;
+            font-weight: bold;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: right;
+            font-size: 18px;
+        }
+
+        /* GRID PRINCIPAL */
+        .main-grid {
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr 1fr;
+            gap: 30px;
+            height: 100%;
+            align-items: stretch;
+        }
+
+        /* MÓDULOS DE TEXTO */
+        .module {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            margin-bottom: 0;
+        }
+
+        .module::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .module-title {
+            font-family: 'Exo 2', sans-serif;
+            color: var(--accent-cyan);
+            font-size: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-text {
+            font-size: 15px;
+            line-height: 1.45;
+            color: #d1d5db;
+            text-align: justify;
+            margin-bottom: 8px;
+        }
+
+        /* IMÁGENES y FRAMES */
+        .image-frame {
+            border: 1px solid var(--accent-blue);
+            background: #000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-image-container {
+            width: 100%;
+            height: 350px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 6px;
+            overflow: hidden;
+            background: #000;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .main-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* TABLA */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid var(--border-color);
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .data-table th {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent-cyan);
+        }
+
+        /* ESTILO SVG DIAGRAMA */
+        .schematic-svg {
+            width: 100%;
+            height: 100%;
+            background: #080c14;
+        }
+        
+        /* ESTILO GRÁFICA */
+        .chart-as-image {
+            background: #050a14;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* CAJA ACELERACIONES */
+        .accel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;    
+            margin-bottom: 10px; 
+        }
+        .accel-item {
+            background: rgba(255, 159, 28, 0.15);
+            border: 1px solid var(--accent-orange);
+            border-radius: 4px;
+            text-align: center;
+            padding: 8px;
+        }
+        .accel-label { font-size: 11px; color: var(--text-muted); }
+        .accel-val { font-size: 18px; font-weight: bold; color: var(--accent-orange); }
+
+        /* CAJA CURIOSIDADES (INTERMEDIA) */
+        .trivia-box {
+            background: rgba(0, 243, 255, 0.08);
+            border-left: 4px solid var(--accent-cyan);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .trivia-title {
+            color: var(--accent-cyan);
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .caption {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: 3px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <div class="tech-overlay"></div>
+
+        <!-- HEADER -->
+        <header>
+            <div class="header-titles">
+                <h1>Análisis Técnico: Bugatti W16</h1>
+                <h2>La Cúspide del Ciclo Otto y la Ingeniería Extrema</h2>
+            </div>
+            <div class="header-meta">
+                <p>MÁQUINAS Y MOTORES TÉRMICOS II | GRUPO M4</p>
+                <div class="student-list">
+                    <span>Alba Romero Fernández</span>
+                    <span>María Gallego Ocaña</span>
+                    <span>Alejandro Delgado Solís</span>
+                    <span>Diego Recio Calvo</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- GRID PRINCIPAL -->
+        <div class="main-grid">
+
+            <!-- COLUMNA IZQUIERDA (Estilo V4) -->
+            <div style="display:flex; flex-direction:column; justify-content: space-between; gap: 25px;">
+                
+                <div class="module">
+                    <h3 class="module-title"><i class="fa-solid fa-layer-group"></i> 1. Categorización y Reto</h3>
+                    <p class="module-text">
+                        <strong>Clasificación:</strong> Motor de Combustión Interna Alternativo (MCIA) de encendido provocado (MEP), ciclo Otto de 4 tiempos, inyección directa, sobrealimentación secuencial y arquitectura en W de 16 cilindros. Subcategoría: <em>Motores de Ultra-Altas Prestaciones</em>.
+                    </p>
+                    <p class="module-text">
+                        <strong>El Desafío (Densidad de Potencia):</strong> El objetivo técnico no era solo superar los 1.000 CV, sino resolver la ecuación de la densidad. Se debían confinar 8.0 litros de cilindrada en un volumen compatible con un chasis deportivo de motor central. El diseño final involucra más de <strong>3.500 piezas individuales</strong> ensambladas a mano.
+                    </p>
+                </div>
+
+                <div class="module">
+                    <h3 class="module-title"><i class="fa-solid fa-history"></i> 2. Historia y Evolución</h3>
+                    <p class="module-text">
+                        Diseñado originalmente como un concepto de 18 cilindros, evolucionó al W16 de producción.
+                    </p>
+                    <ul class="module-text" style="margin-left: 20px; font-size:14px; margin-top:5px;">
+                        <li><strong>Bugatti Veyron (2005):</strong> 1.001 CV. Pionero de los 400 km/h.</li>
+                        <li><strong>Veyron SS (2010):</strong> Refinamiento a 1.200 CV.</li>
+                        <li><strong>Bugatti Chiron (2016):</strong> Rediseño total (turbos mayores, inyección dúplex) para alcanzar 1.500-1.600 CV.</li>
+                        <li><strong>Bolide / Mistral:</strong> Versiones finales de despedida.</li>
+                    </ul>
+                </div>
+
+                <div class="module" style="flex-grow:1;">
+                    <h3 class="module-title"><i class="fa-solid fa-cubes"></i> 3. Arquitectura W16</h3>
+                    <p class="module-text">
+                        La geometría es una obra maestra de compacidad: fusión de dos bloques <strong>VR8</strong> (con V estrecha de 15°) unidos en un cárter común a 90°.
+                    </p>
+                    <ul class="module-text" style="margin-left: 20px; font-size:14px; margin-top:5px;">
+                         <li><strong>Dimensiones:</strong> Solo 710 mm de largo.</li>
+                         <li><strong>Cigüeñal:</strong> Único cigüeñal forjado con muñequillas desfasadas para encendido uniforme.</li>
+                    </ul>
+                    
+                    <!-- ESQUEMA TÉCNICO MEJORADO (Cilindros) -->
+                    <div class="image-frame" style="height: 120px; background-color: #080c14;">
+                        <svg class="schematic-svg" viewBox="0 0 300 150">
+                            <defs>
+                                <!-- Definición de un Cilindro Estilizado -->
+                                <g id="cylinder">
+                                    <rect x="-8" y="-40" width="16" height="40" fill="none" stroke="#3b82f6" stroke-width="1.5" rx="2"/>
+                                    <!-- Pistón -->
+                                    <rect x="-7" y="-30" width="14" height="15" fill="#3b82f6" opacity="0.3"/>
+                                    <line x1="-7" y1="-30" x2="7" y2="-30" stroke="#3b82f6" stroke-width="1"/>
+                                    <line x1="-7" y1="-15" x2="7" y2="-15" stroke="#3b82f6" stroke-width="1"/>
+                                </g>
+                            </defs>
+
+                            <!-- Cigüeñal -->
+                            <circle cx="150" cy="130" r="8" fill="#fff" stroke="none"/>
+                            <circle cx="150" cy="130" r="15" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2,2"/>
+
+                            <!-- Banco Izquierdo VR8 (-45 grados eje principal) -->
+                            <!-- Cilindro Externo (-45 - 7.5 = -52.5) -->
+                            <g transform="translate(150, 130) rotate(-52.5)">
+                                <line x1="0" y1="0" x2="0" y2="-80" stroke="#444" stroke-width="1" stroke-dasharray="2"/>
+                                <use href="#cylinder" transform="translate(0, -40)"/>
+                            </g>
+                            <!-- Cilindro Interno (-45 + 7.5 = -37.5) -->
+                            <g transform="translate(150, 130) rotate(-37.5)">
+                                <line x1="0" y1="0" x2="0" y2="-80" stroke="#444" stroke-width="1" stroke-dasharray="2"/>
+                                <use href="#cylinder" transform="translate(0, -60)"/> <!-- Desplazado visualmente -->
+                            </g>
+
+                            <!-- Banco Derecho VR8 (+45 grados eje principal) -->
+                            <!-- Cilindro Interno (+45 - 7.5 = 37.5) -->
+                            <g transform="translate(150, 130) rotate(37.5)">
+                                <line x1="0" y1="0" x2="0" y2="-80" stroke="#444" stroke-width="1" stroke-dasharray="2"/>
+                                <use href="#cylinder" transform="translate(0, -60)"/>
+                            </g>
+                            <!-- Cilindro Externo (+45 + 7.5 = 52.5) -->
+                            <g transform="translate(150, 130) rotate(52.5)">
+                                <line x1="0" y1="0" x2="0" y2="-80" stroke="#444" stroke-width="1" stroke-dasharray="2"/>
+                                <use href="#cylinder" transform="translate(0, -40)"/>
+                            </g>
+
+                            <!-- Texto -->
+                            <text x="150" y="25" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold">90° ENTRE BANCOS</text>
+                            <text x="70" y="80" fill="#3b82f6" text-anchor="middle" font-family="sans-serif" font-size="10">VR8 A</text>
+                            <text x="230" y="80" fill="#3b82f6" text-anchor="middle" font-family="sans-serif" font-size="10">VR8 B</text>
+                            
+                            <!-- Arcos de ángulo -->
+                            <path d="M110,130 A40,40 0 0,1 190,130" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="caption">Esq 1. Disposición de cilindros (VR8 + VR8)</div>
+
+                    <!-- FOTO BLOQUE -->
+                    <div class="image-frame" style="height: 170px;">
+                        <img src="image_cb6fe8.png" alt="Bloque Motor W16 Desnudo">
+                    </div>
+                    <div class="caption">Fig 1. Bloque mecanizado</div>
+                </div>
+            </div>
+
+            <!-- COLUMNA CENTRAL (Estilo V6) -->
+            <div style="display:flex; flex-direction:column; gap: 20px;">
+                
+                <!-- IMAGEN 2: MOTOR PRINCIPAL -->
+                <div class="main-image-container">
+                    <img src="image_cb7004.jpg" alt="Motor Bugatti Completo">
+                    <div style="position:absolute; bottom:0; left:0; width:100%; background:linear-gradient(transparent, #000); padding:10px; color:#fff; text-align:right;">
+                        Vista General del Propulsor W16 (Chiron)
+                    </div>
+                </div>
+
+                <div class="module">
+                    <h3 class="module-title"><i class="fa-solid fa-chart-line"></i> 4. Análisis de Prestaciones</h3>
+                    
+                    <div style="display: flex; gap: 15px; align-items: flex-start;">
+                        <table class="data-table" style="flex: 1.5;">
+                            <tr><th>Parámetro</th><th>Valor</th></tr>
+                            <tr><td>Geometría</td><td>86 x 86 mm (Cuadrada)</td></tr>
+                            <tr><td>Cilindrada</td><td>7.993 cc</td></tr>
+                            <tr><td>Compresión</td><td>8.3 : 1</td></tr>
+                            <tr><td>Potencia Esp.</td><td>200 CV/L</td></tr>
+                            <tr><td>Corte Inyección</td><td>7.100 rpm</td></tr>
+                        </table>
+                        
+                        <div style="flex: 1; display:flex; flex-direction:column; gap:12px; margin-top: 5px;">
+                            <div style="text-align:center; border:1px solid var(--accent-blue); padding:5px; border-radius:4px; background:rgba(0,0,0,0.3);">
+                                <div style="font-size:10px; color:var(--text-muted);">PME</div>
+                                <div style="font-size:18px; color:var(--accent-cyan); font-weight:bold;">25.15 bar</div>
+                            </div>
+                            <div style="text-align:center; border:1px solid var(--accent-blue); padding:5px; border-radius:4px; background:rgba(0,0,0,0.3);">
+                                <div style="font-size:10px; color:var(--text-muted);">VEL. PISTÓN</div>
+                                <div style="font-size:18px; color:var(--accent-cyan); font-weight:bold;">20.35 m/s</div>
+                            </div>
+                             <div style="text-align:center; border:1px solid var(--accent-orange); padding:5px; border-radius:4px; background:rgba(0,0,0,0.3);">
+                                <div style="font-size:10px; color:var(--text-muted);">VEL. MÁXIMA</div>
+                                <div style="font-size:18px; color:var(--accent-orange); font-weight:bold;">> 420 km/h</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRÁFICA -->
+                    <p class="module-text" style="margin-bottom:0px; font-size:14px;"><strong>Curvas Características:</strong></p>
+                    <div class="image-frame" style="height: 150px; margin-top:5px;">
+                        <svg class="chart-as-image" viewBox="0 0 400 200">
+                            <!-- Ejes -->
+                            <line x1="40" y1="20" x2="40" y2="170" stroke="#444" stroke-width="2" />
+                            <line x1="40" y1="170" x2="380" y2="170" stroke="#444" stroke-width="2" />
+                            <line x1="380" y1="20" x2="380" y2="170" stroke="#444" stroke-width="2" />
+                            <!-- Grid -->
+                            <path d="M40 132 H380 M40 95 H380 M40 57 H380" stroke="#222" stroke-width="1" />
+                            <!-- Curvas Realistas -->
+                            <path d="M40 170 C60 50 80 50 110 50 L270 50 C310 50 340 70 360 110" fill="none" stroke="#00f3ff" stroke-width="3" />
+                            <path d="M40 170 C150 140 250 80 345 50" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-dasharray="4,2" />
+                            <text x="120" y="40" fill="#00f3ff" font-family="sans-serif" font-size="12" font-weight="bold">PAR 1600 Nm</text>
+                            <text x="260" y="40" fill="#ff9f1c" font-family="sans-serif" font-size="12" font-weight="bold">POT 1600 CV</text>
+                            <text x="5" y="175" fill="#aaa" font-size="10">0</text>
+                            <text x="360" y="185" fill="#aaa" font-size="10">RPM</text>
+                        </svg>
+                    </div>
+
+                    <!-- CAJA ACELERACIONES -->
+                    <div class="accel-grid">
+                        <div class="accel-item"><div class="accel-label">0-100 km/h</div><div class="accel-val">2.3 s</div></div>
+                        <div class="accel-item"><div class="accel-label">0-200 km/h</div><div class="accel-val">6.1 s</div></div>
+                        <div class="accel-item"><div class="accel-label">0-300 km/h</div><div class="accel-val">12.1 s</div></div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE INGENIERÍA AL LÍMITE -->
+                <div class="trivia-box">
+                    <div class="trivia-title"><i class="fa-solid fa-lightbulb"></i> INGENIERÍA AL LÍMITE</div>
+                    <p class="module-text" style="font-size:14px; margin-bottom:0; color:#fff;">
+                        A plena carga, el motor aspira <strong>60.000 litros de aire por minuto</strong>. Las válvulas de los neumáticos soportan 3.000g, y la bomba de agua principal llena una bañera en 11 segundos.
+                    </p>
+                </div>
+
+                <!-- BLOQUE CONTROL Y CONSUMO -->
+                <div class="module">
+                    <h3 class="module-title"><i class="fa-solid fa-microchip"></i> 5. Control y Consumo</h3>
+                    <p class="module-text">
+                        <strong>Sistema BIS (Ion Current Sensing):</strong>
+                        La ECU monitoriza la <strong>corriente iónica</strong> en las bujías para detectar <em>knocking</em> (picado) en tiempo real, ajustando el avance individualmente.
+                    </p>
+                    <p class="module-text">
+                        <strong>Consumos y Emisiones:</strong>
+                        Cifras desorbitadas: <strong>37.2 L/100km</strong> (Urb), <strong>15.2 L/100km</strong> (Extra) y <strong>22.5 L/100km</strong> (Comb), con Impuesto de Matriculación máximo y viñeta anual > 1.000€.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- COLUMNA DERECHA (Optimizada y Explicada) -->
+            <div style="display:flex; flex-direction:column; gap:20px;">
+                
+                <div class="module">
+                    <h3 class="module-title"><i class="fa-solid fa-cogs"></i> 6. Componentes y Lubricación</h3>
+                    <p class="module-text">
+                        <strong>Distribución de Precisión:</strong> Para gestionar el intercambio de gases, cuenta con <strong>4 árboles de levas</strong> (DOHC) de ajuste continuo que accionan <strong>64 válvulas</strong> (4 por cilindro).
+                    </p>
+                    <p class="module-text">
+                        <strong>Alimentación y Materiales:</strong> El sistema de inyección dúplex utiliza <strong>32 inyectores</strong>. Los componentes internos incluyen bielas de titanio ligero y un recubrimiento de plasma en los cilindros para reducir la fricción.
+                    </p>
+                    <p class="module-text">
+                        <strong>Lubricación por Cárter Seco:</strong> Esencial para soportar fuerzas de <strong>1.5 g</strong> laterales. Una bomba compleja de <strong>8 etapas</strong> integrada en el cárter de aluminio succiona y distribuye el aceite, asegurando presión constante en todo momento.
+                    </p>
+                </div>
+
+                <div class="module">
+                    <h3 class="module-title"><i class="fa-solid fa-temperature-high"></i> 7. Gestión Térmica</h3>
+                    <p class="module-text">
+                        La disipación de <strong>2.000 CV de calor</strong> residual es el mayor desafío termodinámico. El sistema emplea <strong>10 radiadores</strong> y bombas capaces de mover <strong>800 L/min</strong>:
+                    </p>
+                    <ul class="module-text" style="margin-left: 20px; font-size:14px; margin-top:5px;">
+                        <li><strong>Circuito de Alta Temperatura (HT):</strong> 40L con 3 radiadores frontales para el bloque.</li>
+                        <li><strong>Circuito de Baja Temperatura (LT):</strong> 15L con bomba propia. Alimenta los intercoolers para enfriar el aire de admisión comprimido hasta los <strong>130°C</strong>, maximizando la densidad.</li>
+                    </ul>
+                </div>
+
+                <div class="module" style="flex-grow:1;">
+                    <h3 class="module-title"><i class="fa-solid fa-fan"></i> 8. Sobrealimentación</h3>
+                    <p class="module-text">
+                        El motor respira mediante <strong>4 Turbocompresores</strong> (1 por banco) gestionados secuencialmente en el Chiron para eliminar el "lag".
+                    </p>
+                    <ul class="module-text" style="margin-left: 20px; font-size:14px; margin-top:5px;">
+                        <li><strong>Bajo Régimen (&lt; 3.800 rpm):</strong> Válvulas de mariposa cierran el paso, dirigiendo los gases solo a 2 turbos para una respuesta inmediata.</li>
+                        <li><strong>Alto Régimen (&gt; 3.800 rpm):</strong> Se abren para activar los 4 turbos simultáneamente.</li>
+                        <li><strong>Presión de soplado:</strong> Alcanza picos superiores a <strong>1.85 bar</strong> absolutos para lograr la potencia punta.</li>
+                    </ul>
+                    <!-- IMAGEN 3: LOS TURBOS -->
+                    <div class="image-frame" style="height: 180px;">
+                        <img src="image_cb6fcb.jpg" alt="Detalle Turbocompresores">
+                    </div>
+                     <div class="caption">Fig 3. Turbocompresores laterales</div>
+                </div>
+
+            </div>
+            
+        </div>
+
+        <footer>
+            <div>UNIVERSIDAD POLITÉCNICA - ESCUELA DE INGENIERÍA INDUSTRIAL</div>
+            <div>MÁQUINAS Y MOTORES TÉRMICOS II | CURSO 2025/26</div>
+        </footer>
+
+    </div>
+</body>
+</html>
+
